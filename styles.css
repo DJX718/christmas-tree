@@ -674,6 +674,15 @@ body,
   line-height: 2;
 }
 
+.christmas-note .note-signature {
+  margin-top: 16px;
+  color: rgba(242, 216, 140, 0.82);
+  font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+  font-size: 13px;
+  font-style: italic;
+  text-align: right;
+}
+
 .controls {
   top: max(16px, env(safe-area-inset-top));
   right: max(18px, env(safe-area-inset-right));
@@ -848,9 +857,10 @@ body,
   }
 
   .christmas-note {
-    top: 86px;
-    right: 12px;
-    width: min(230px, 62vw);
+    top: 82px;
+    right: auto;
+    left: 22px;
+    width: calc(100vw - 44px);
     padding-left: 12px;
   }
 
@@ -868,10 +878,23 @@ body,
     font-size: 11px;
     line-height: 1.75;
   }
+
+  .christmas-note .note-signature {
+    max-width: 230px;
+    margin-top: 10px;
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 900px) {
   .experience:has(.camera-preview:not([hidden])) .christmas-note {
     top: 278px;
+  }
+}
+
+@media (max-width: 520px) {
+  .experience:has(.camera-preview:not([hidden])) .christmas-note {
+    top: 82px;
+    width: calc(100vw - 176px);
   }
 }
