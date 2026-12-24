@@ -880,9 +880,13 @@ body,
   }
 
   .christmas-note .note-signature {
-    max-width: 230px;
-    margin-top: 10px;
+    display: block;
+    width: min(230px, 100%);
+    max-width: none;
+    margin: 12px 0 0;
     font-size: 11px;
+    line-height: 1.5;
+    text-align: right;
   }
 }
 
