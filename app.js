@@ -295,21 +295,21 @@
     });
   }
 
-  function drawImageCover(ctx, image, x, y, width, height) {
+  function drawImageContain(ctx, image, x, y, width, height) {
     const sourceRatio = image.naturalWidth / image.naturalHeight;
     const targetRatio = width / height;
-    let sourceWidth = image.naturalWidth;
-    let sourceHeight = image.naturalHeight;
-    let sourceX = 0;
-    let sourceY = 0;
+    let drawWidth = width;
+    let drawHeight = height;
     if (sourceRatio > targetRatio) {
-      sourceWidth = image.naturalHeight * targetRatio;
-      sourceX = (image.naturalWidth - sourceWidth) / 2;
+      drawHeight = width / sourceRatio;
     } else {
-      sourceHeight = image.naturalWidth / targetRatio;
-      sourceY = (image.naturalHeight - sourceHeight) / 2;
+      drawWidth = height * sourceRatio;
     }
-    ctx.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
+    const drawX = x + (width - drawWidth) / 2;
+    const drawY = y + (height - drawHeight) / 2;
+    ctx.fillStyle = "#111612";
+    ctx.fillRect(x, y, width, height);
+    ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
   }
 
   function createFrameTexture(image) {
@@ -325,7 +325,7 @@
     ctx.shadowBlur = 0;
     ctx.fillStyle = "#fff6df";
     ctx.fillRect(36, 36, 440, 548);
-    drawImageCover(ctx, image, 50, 50, 412, 498);
+    drawImageContain(ctx, image, 50, 50, 412, 498);
     ctx.fillStyle = "#efe2c3";
     ctx.fillRect(50, 548, 412, 22);
     const texture = new THREE.CanvasTexture(canvas);
