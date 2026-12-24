@@ -332,8 +332,9 @@ label:focus-within {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 100%;
+  width: calc(100vw - 48px);
+  height: calc(100vh - 162px);
+  height: calc(100dvh - 162px);
   margin: 0;
   overflow: visible;
 }
@@ -342,8 +343,9 @@ label:focus-within {
   display: block;
   width: auto;
   height: auto;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 162px);
+  max-height: calc(100dvh - 162px);
   border: 7px solid #f4ead4;
   border-bottom-width: 24px;
   border-radius: 2px;
@@ -540,12 +542,15 @@ label:focus-within {
   }
 
   .viewer-stage {
-    width: 100%;
-    height: 100%;
+    width: calc(100vw - 32px);
+    height: calc(100vh - 150px);
+    height: calc(100dvh - 150px);
   }
 
   .viewer-stage img {
-    max-height: 100%;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
   }
 }
 
@@ -672,6 +677,11 @@ body,
   color: rgba(255, 247, 215, 0.78);
   font-size: 14px;
   line-height: 2;
+}
+
+.christmas-note .note-copy {
+  width: fit-content;
+  max-width: 100%;
 }
 
 .christmas-note .note-signature {
@@ -881,9 +891,9 @@ body,
 
   .christmas-note .note-signature {
     display: block;
-    width: min(230px, 100%);
+    width: 100%;
     max-width: none;
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     font-size: 11px;
     line-height: 1.5;
     text-align: right;
